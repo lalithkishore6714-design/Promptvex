@@ -1,0 +1,25 @@
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Environment variables & API keys
+.env
+.env.*
+
+# PromptVex model weights & large archives (hosted on Hugging Face Hub)
+promptvex_model/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.zip
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
