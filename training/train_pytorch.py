@@ -13,7 +13,7 @@ from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 MODEL_NAME = "distilroberta-base"
 DATASET_NAME = "deepset/prompt-injections"
-HF_REPO_ID = "lalith6714/promptvex-distilroberta-v1"
+HF_REPO_ID = "lalith6714/promptvex-distilroberta-v3"
 BATCH_SIZE = 16
 EPOCHS = 3
 LR = 2e-5
