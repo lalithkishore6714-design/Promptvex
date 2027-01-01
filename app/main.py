@@ -9,7 +9,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-HF_MODEL_ID = os.getenv("HF_MODEL_ID", "lalith6714/promptvex-distilroberta-v1")
+HF_MODEL_ID = os.getenv("HF_MODEL_ID", "lalith6714/promptvex-distilroberta-v3")
 THREAT_THRESHOLD = float(os.getenv("THREAT_THRESHOLD", "0.70"))
 MAX_LEN = 256
 
