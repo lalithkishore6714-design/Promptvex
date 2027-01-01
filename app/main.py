@@ -10,13 +10,13 @@ from pydantic import BaseModel, Field
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 HF_MODEL_ID = os.getenv("HF_MODEL_ID", "lalith6714/promptvex-distilroberta-v3")
-THREAT_THRESHOLD = float(os.getenv("THREAT_THRESHOLD", "0.70"))
-MAX_LEN = 256
+THREAT_THRESHOLD = float(os.getenv("THREAT_THRESHOLD", "0.50"))
+MAX_LEN = 512
 
 #  LLM backend for POST /chat (supports Groq or Hugging Face Inference API)
 GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 HF_TOKEN = os.getenv("HF_TOKEN", "")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-20b")
 
 ml_artifacts = {}
 
@@ -121,13 +121,13 @@ async def protected_chat(payload: ChatRequest):
     ]
 
     if GROQ_API_KEY:
-        url = "https://groq.com"
+        url = "https://api.groq.com/openai/v1/chat/completions"
         headers = {"Authorization": f"Bearer {GROQ_API_KEY}", "Content-Type": "application/json"}
         body = {"model": LLM_MODEL, "messages": messages, "temperature": 0.3}
         provider = f"groq/{LLM_MODEL}"
     elif HF_TOKEN:
         hf_chat_model = os.getenv("HF_CHAT_MODEL", "Qwen/Qwen2.5-7B-Instruct")
-        url = "https://huggingface.co"
+        url = "https://router.huggingface.co/v1/chat/completions"
         headers = {"Authorization": f"Bearer {HF_TOKEN}", "Content-Type": "application/json"}
         body = {"model": hf_chat_model, "messages": messages, "temperature": 0.3}
         provider = f"huggingface/{hf_chat_model}"
