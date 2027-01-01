@@ -8,7 +8,8 @@ Model: [lalith6714/promptvex-distilroberta-v3](https://huggingface.co/lalith6714
 
 # Results
 
-Threshold 0.5, max_length 512, measured on Colab CPU.
+v1 (deepset data only) is shown as a baseline. **v3 is the current model.**
+All results use threshold 0.5 and max_length 512.
 
 | Test set | Model | Attacks caught | Safe prompts blocked |
 |---|---|---|---|
@@ -22,7 +23,7 @@ Threshold 0.5, max_length 512, measured on Colab CPU.
 | | v3 | 135/139 | 45/123 |
 | | v3 INT8 | 136/139 | 46/123 |
 
-INT8 was about 1.3x to 1.6x faster than FP32 on the two larger test sets.
+INT8 was about 1.3x to 1.6x faster than FP32 on the two larger test sets (Colab CPU).
 
 ## How it works
 
