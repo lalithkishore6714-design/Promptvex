@@ -1,4 +1,4 @@
-🛡️ PromptVex
+# 🛡️ PromptVex
 
 A CPU-only firewall that screens prompts for injection attacks before they reach
 your LLM. PromptVex is a FastAPI service backed by a fine-tuned DistilRoBERTa
@@ -6,7 +6,17 @@ classifier, so risky prompts are blocked before any LLM tokens are spent.
 
 Model: [lalith6714/promptvex-distilroberta-v3](https://huggingface.co/lalith6714/promptvex-distilroberta-v3)
 
-# Results
+## Demo
+
+`/scan` flags a prompt injection:
+
+![PromptVex scan blocking an attack](demo-scan.png)
+
+`/chat` blocks it before it reaches the LLM:
+
+![PromptVex chat blocking an attack](demo-chat.png)
+
+## Results
 
 v1 (deepset data only) is shown as a baseline. **v3 is the current model.**
 All results use threshold 0.5 and max_length 512.
@@ -30,6 +40,15 @@ INT8 was about 1.3x to 1.6x faster than FP32 on the two larger test sets (Colab 
 - **Base model:** distilroberta-base
 - **Training data:** deepset/prompt-injections (oversampled 5x) and xTRam1/safe-guard-prompt-injection
 - **Optimization:** dynamic INT8 quantization of linear layers, applied at startup
+
+## Project structure
+
+```
+app/main.py              FastAPI service
+training/train_v3.py     Current model training
+training/train_v1.py     v1 baseline training
+requirements.txt
+```
 
 ## Quickstart
 
